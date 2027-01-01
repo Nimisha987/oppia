@@ -22,6 +22,7 @@ import {
   fakeAsync,
   flushMicrotasks,
   TestBed,
+  tick,
   waitForAsync,
 } from '@angular/core/testing';
 import {NgbActiveModal} from '@ng-bootstrap/ng-bootstrap';
@@ -150,6 +151,22 @@ describe('Refresher Exploration Confirmation Modal', () => {
     componentInstance.confirmRedirect();
     flushMicrotasks();
 
+    expect(windowRef.nativeWindow.open).toHaveBeenCalledTimes(1);
+  }));
+
+  it('should redirect after the wait bound if the callback never settles', fakeAsync(() => {
+    componentInstance.confirmRedirectCallback = () =>
+      new Promise<void>(() => {});
+    spyOn(mockUrlService, 'addField');
+    spyOn(windowRef.nativeWindow, 'open');
+    spyOn(ngbActiveModal, 'close');
+
+    componentInstance.confirmRedirect();
+
+    tick(1999);
+    expect(windowRef.nativeWindow.open).not.toHaveBeenCalled();
+
+    tick(1);
     expect(windowRef.nativeWindow.open).toHaveBeenCalledTimes(1);
   }));
 });

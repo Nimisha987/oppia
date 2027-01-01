@@ -20,10 +20,10 @@ import {HttpClientTestingModule} from '@angular/common/http/testing';
 import {NO_ERRORS_SCHEMA} from '@angular/core';
 import {
   fakeAsync,
+  flushMicrotasks,
   TestBed,
   tick,
   waitForAsync,
-  flushMicrotasks,
 } from '@angular/core/testing';
 
 import {ConversationFlowService} from './conversation-flow.service';
